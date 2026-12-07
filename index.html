@@ -23,9 +23,10 @@
 <p>Abriendo la aplicación…</p>
 <a id="ir" href="https://script.google.com/a/macros/aeroinnova.com/s/AKfycby0pnFbsM6beN9puxqikIOwFFHDQYBYwiT9nbc4nmf6M1o8jA2rlKKedIp8uj0t9BCLFQ/exec">Entrar</a>
 <script>
-  // Si se abrió desde el ícono de inicio, entra directo a la app; si no, deja ver la página para poder "Agregar a inicio".
-  var desdeInicio = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches || /[?&]app\b/.test(location.search);
-  if (desdeInicio) location.replace(document.getElementById('ir').href);
+  // Siempre entra directo a la app en Safari (donde ya está abierta la sesión de Google).
+  // Para instalar el ícono: abrir esta página con ?instalar, que se queda aquí para poder "Agregar a inicio".
+  if (!/[?&]instalar/.test(location.search)) location.replace(document.getElementById('ir').href);
+  else document.querySelector('p').textContent = 'Toca Compartir → Agregar a inicio para crear el ícono.';
 </script>
 </body>
 </html>

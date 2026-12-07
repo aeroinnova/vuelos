@@ -1,8 +1,8 @@
 {
   "name": "Registro de Vuelo Aeroinnova",
   "short_name": "Vuelos Aeroinnova",
-  "start_url": "./?app",
-  "display": "standalone",
+  "start_url": "./",
+  "display": "browser",
   "background_color": "#f3f6f6",
   "theme_color": "#1a9b8a",
   "icons": [
